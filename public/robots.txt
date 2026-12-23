@@ -1,0 +1,7 @@
+# Diar — public storefront for pre-loved furniture.
+# Keep private account areas and the API out of search indexes.
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /dashboard
+Disallow: /messages

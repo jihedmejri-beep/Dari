@@ -1,0 +1,128 @@
+/* 404 page and small cross-page helpers */
+
+.not-found-page {
+  display: flex;
+  align-items: center;
+  min-height: min(74vh, 680px);
+  padding-block: 48px 66px;
+  overflow: hidden;
+  background: radial-gradient(circle at 80% 30%, rgba(217, 164, 65, 0.16), transparent 30%),
+    radial-gradient(circle at 12% 78%, rgba(126, 155, 131, 0.18), transparent 28%),
+    var(--canvas);
+}
+
+.not-found-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 34px 28px 36px;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  background: rgba(255, 253, 249, 0.78);
+  box-shadow: var(--shadow-md);
+  text-align: center;
+  backdrop-filter: blur(8px);
+}
+
+.not-found__code {
+  display: block;
+  margin-bottom: -8px;
+  color: rgba(31, 58, 50, 0.16);
+  font-family: var(--font-display);
+  font-size: clamp(5.4rem, 15vw, 8.4rem);
+  font-weight: 650;
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+}
+
+.not-found-card h1 {
+  margin: 11px 0 9px;
+  font-size: clamp(1.65rem, 3.4vw, 2.15rem);
+  line-height: 1.24;
+}
+
+.not-found-card p {
+  max-width: 42ch;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.62;
+}
+
+.not-found__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 21px;
+}
+
+/* Small utility gaps discovered while wiring */
+
+.page-head__inner {
+  max-width: 700px;
+}
+
+.card__media-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.post-card__content {
+  margin-bottom: 2px;
+}
+
+.filter-panel--compact {
+  gap: 16px;
+}
+
+.input-wrap--select select {
+  appearance: none;
+  cursor: pointer;
+  padding-inline-end: 32px;
+}
+
+.input-wrap--select::after {
+  content: '';
+  position: absolute;
+  inset-inline-end: 14px;
+  width: 6px;
+  height: 6px;
+  border-right: 1.8px solid var(--muted);
+  border-bottom: 1.8px solid var(--muted);
+  transform: translateY(-2px) rotate(45deg);
+  pointer-events: none;
+}
+
+[dir='rtl'] .input-wrap--select::after {
+  transform: translateY(-2px) rotate(45deg);
+}
+
+/* RTL polish for specific tracked headings and inputs */
+
+[dir='rtl'] .hero__title,
+[dir='rtl'] .section-head h2,
+[dir='rtl'] .page-head h1 {
+  letter-spacing: 0;
+}
+
+[dir='rtl'] .form-grid--three .field:only-child {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 560px) {
+  .not-found-card {
+    padding: 26px 18px 28px;
+    border-radius: 24px;
+  }
+  .not-found__actions {
+    flex-direction: column;
+    width: 100%;
+  }
+  .not-found__actions .btn {
+    width: 100%;
+  }
+}
