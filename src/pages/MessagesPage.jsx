@@ -9,7 +9,7 @@ import {
   ShieldAlert,
   Sparkles,
 } from 'lucide-react';
-import { api } from '../api.js';
+import { api, mediaUrl } from '../api.js';
 import { errorText, useI18n } from '../i18n.jsx';
 import { useApp } from '../state.jsx';
 import {
@@ -357,7 +357,7 @@ export default function MessagesPage() {
                     <Link to={`/listing/${activeListing.id}`} className="thread-listing">
                       <div className="thread-listing__img">
                         {activeListing.images?.[0]?.url ? (
-                          <img src={activeListing.images[0].url} alt="" />
+                          <img src={mediaUrl(activeListing.images[0].url)} alt="" />
                         ) : (
                           <MessageCircle size={17} aria-hidden="true" />
                         )}

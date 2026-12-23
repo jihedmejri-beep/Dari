@@ -1,4 +1,12 @@
 const TOKEN_KEY = 'diar_token';
+const API_BASE = String(import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
+
+export function mediaUrl(url) {
+  if (!url) return '';
+  if (/^(?:https?:|data:|blob:)/i.test(url)) return url;
+  if (url.startsWith('/uploads/')) return `${API_BASE}${url}`;
+  return url;
+}
 
 export function getToken() {
   try {
@@ -51,7 +59,7 @@ async function request(path, { method = 'GET', body, token = getToken(), signal 
 
   let response;
   try {
-    response = await fetch(path, { method, headers, body: payload, signal });
+    response = await fetch(`${API_BASE}${path}`, { method, headers, body: payload, signal });
   } catch (error) {
     if (error?.name === 'AbortError') throw error;
     throw new ApiError('Network request failed', 'NETWORK', 0);

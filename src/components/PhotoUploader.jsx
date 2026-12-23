@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { LoaderCircle, ScanLine, ShieldCheck, UploadCloud, X } from 'lucide-react';
-import { api } from '../api.js';
+import { api, mediaUrl } from '../api.js';
 import { errorText, useI18n } from '../i18n.jsx';
 import { useApp } from '../state.jsx';
 
@@ -80,7 +80,7 @@ export default function PhotoUploader({ photos, onChange, max = 5, hint }) {
             return (
               <div key={photo.uid || photo.url} className="photo-tile">
                 <div className="photo-tile__img">
-                  <img src={photo.url} alt="" />
+                  <img src={mediaUrl(photo.url)} alt="" />
                   <button
                     type="button"
                     className="photo-tile__remove"

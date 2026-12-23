@@ -209,6 +209,22 @@ test('marking a listing sold refuses pending offers, notifies buyers, and blocks
   assert.equal(retry.data.code, 'LISTING_UNAVAILABLE');
 });
 
+test('CORS preflight allows the Vercel frontend to call the API', async () => {
+  const response = await fetch(`${baseUrl}/api/health`, {
+    method: 'OPTIONS',
+    headers: {
+      Origin: 'https://diar.vercel.app',
+      'Access-Control-Request-Method': 'POST',
+      'Access-Control-Request-Headers': 'authorization,content-type',
+    },
+  });
+
+  assert.equal(response.status, 204);
+  assert.equal(response.headers.get('access-control-allow-origin'), '*');
+  assert.match(response.headers.get('access-control-allow-headers'), /Authorization/i);
+  assert.match(response.headers.get('access-control-allow-methods'), /POST/);
+});
+
 test('accepting a lingering offer on a sold listing is rejected', async () => {
   const sellerToken = await login('amina@diar.tn');
   const db = getDB();

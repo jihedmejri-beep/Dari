@@ -12,7 +12,7 @@ import {
   Sparkles,
   X,
 } from 'lucide-react';
-import { api } from '../api.js';
+import { api, mediaUrl } from '../api.js';
 import { errorText, useI18n } from '../i18n.jsx';
 import { useApp } from '../state.jsx';
 import ListingCard from '../components/ListingCard.jsx';
@@ -257,7 +257,7 @@ export default function DashboardPage() {
               <>
                 <Link to={`/listing/${listing.id}`} className="offer-listing-mini__media" aria-label={localized(listing.title)}>
                   {listing.images?.[0]?.url ? (
-                    <img src={listing.images[0].url} alt="" />
+                    <img src={mediaUrl(listing.images[0].url)} alt="" />
                   ) : (
                     <CategoryIcon category={listing.category} size={26} />
                   )}
@@ -349,7 +349,7 @@ export default function DashboardPage() {
               <article key={listing.id} className={`dash-listing ${sold ? 'dash-listing--sold' : ''}`.trim()}>
                 <Link to={`/listing/${listing.id}`} className="dash-listing__media" aria-label={localized(listing.title)}>
                   {listing.images?.[0]?.url ? (
-                    <img src={listing.images[0].url} alt="" />
+                    <img src={mediaUrl(listing.images[0].url)} alt="" />
                   ) : (
                     <CategoryIcon category={listing.category} size={30} />
                   )}

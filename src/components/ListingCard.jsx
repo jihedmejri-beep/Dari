@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Heart, MapPin, ShieldCheck } from 'lucide-react';
-import { api } from '../api.js';
+import { api, mediaUrl } from '../api.js';
 import { errorText, useI18n } from '../i18n.jsx';
 import { useApp } from '../state.jsx';
 import { Avatar, CategoryIcon, DealBadge } from './Ui.jsx';
@@ -47,7 +47,7 @@ export default function ListingCard({ listing, showDeal = true, onSaveToggle }) 
         <Link to={`/listing/${listing.id}`} className="card__media-link" aria-label={title}>
           <div className="card__media">
             {listing.images?.[0]?.url ? (
-              <img src={listing.images[0].url} alt={title} loading="lazy" />
+              <img src={mediaUrl(listing.images[0].url)} alt={title} loading="lazy" />
             ) : (
               <span className="card__media-empty">
                 <CategoryIcon category={listing.category} size={34} />

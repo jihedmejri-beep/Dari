@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: diar-api
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: AUTH_SECRET
+        generateValue: true
+# Free Render instances use ephemeral storage. For persistent data and uploads,
+# attach a paid Render Disk and set DIAR_DATA_DIR and DIAR_UPLOADS_DIR to it.

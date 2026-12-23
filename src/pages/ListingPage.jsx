@@ -19,7 +19,7 @@ import {
   Sparkles,
   Star,
 } from 'lucide-react';
-import { api } from '../api.js';
+import { api, mediaUrl } from '../api.js';
 import { errorText, useI18n } from '../i18n.jsx';
 import { useApp } from '../state.jsx';
 import ListingCard from '../components/ListingCard.jsx';
@@ -275,7 +275,7 @@ export default function ListingPage() {
           <section className="listing-gallery">
             <div className="listing-gallery__main">
               {currentImage?.url ? (
-                <img src={currentImage.url} alt={title} />
+                <img src={mediaUrl(currentImage.url)} alt={title} />
               ) : (
                 <span className="listing-gallery__empty">
                   <CategoryIcon category={listing.category} size={52} />
@@ -300,7 +300,7 @@ export default function ListingPage() {
                     onClick={() => setActiveImage(index)}
                     aria-label={`${title} ${index + 1}`}
                   >
-                    <img src={image.url} alt="" />
+                    <img src={mediaUrl(image.url)} alt="" />
                   </button>
                 ))}
               </div>

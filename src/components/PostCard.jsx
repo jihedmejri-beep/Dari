@@ -9,7 +9,7 @@ import {
   Share2,
   Sparkles,
 } from 'lucide-react';
-import { api } from '../api.js';
+import { api, mediaUrl } from '../api.js';
 import { errorText, useI18n } from '../i18n.jsx';
 import { useApp } from '../state.jsx';
 import ReportModal from './ReportModal.jsx';
@@ -156,7 +156,7 @@ export default function PostCard({ post, onUpdate }) {
         <Link to={`/listing/${post.listing.id}`} className="post-listing">
           <div className="post-listing__img">
             {post.listing.images?.[0]?.url ? (
-              <img src={post.listing.images[0].url} alt={localized(post.listing.title)} />
+              <img src={mediaUrl(post.listing.images[0].url)} alt={localized(post.listing.title)} />
             ) : null}
             {post.listing.deal && <DealBadge deal={post.listing.deal} />}
           </div>
@@ -180,7 +180,7 @@ export default function PostCard({ post, onUpdate }) {
         <div className={`post-media ${questionImages.length > 1 ? 'post-media--multi' : ''}`.trim()}>
           {questionImages.slice(0, 3).map((image) => (
             <div key={image.url} className="post-media__item">
-              <img src={image.url} alt={title} loading="lazy" />
+              <img src={mediaUrl(image.url)} alt={title} loading="lazy" />
             </div>
           ))}
         </div>

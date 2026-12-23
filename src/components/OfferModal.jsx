@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { CircleCheck, HandCoins } from 'lucide-react';
-import { api } from '../api.js';
+import { api, mediaUrl } from '../api.js';
 import { errorText, useI18n } from '../i18n.jsx';
 import { useApp } from '../state.jsx';
 import { CategoryIcon, Modal, Spinner } from './Ui.jsx';
@@ -85,7 +85,7 @@ export default function OfferModal({ open, onClose, listing, onSent }) {
           <div className="offer-listing">
             <div className="offer-listing__img">
               {listing.images?.[0]?.url ? (
-                <img src={listing.images[0].url} alt={title} />
+                <img src={mediaUrl(listing.images[0].url)} alt={title} />
               ) : (
                 <CategoryIcon category={listing.category} size={26} />
               )}

@@ -9,7 +9,7 @@ import {
   ShieldCheck,
   Sparkles,
 } from 'lucide-react';
-import { api } from '../api.js';
+import { api, mediaUrl } from '../api.js';
 import { CATEGORIES, CITIES, CONDITIONS } from '../constants.js';
 import { errorText, useI18n } from '../i18n.jsx';
 import { useApp } from '../state.jsx';
@@ -382,7 +382,7 @@ export default function SellPage() {
                 <span className="preview-card__eyebrow">{t('sell.previewTitle')}</span>
                 <div className="preview-card__media">
                   {photos[0]?.url ? (
-                    <img src={photos[0].url} alt="" />
+                    <img src={mediaUrl(photos[0].url)} alt="" />
                   ) : (
                     <span>
                       <CategoryIcon category={category} size={38} />
